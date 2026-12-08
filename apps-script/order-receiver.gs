@@ -26,7 +26,7 @@ var SHEET_NAME = '訂單管理';
 var PRODUCTS_URL = 'https://mu4540.github.io/shiwananma-shop/products.json';
 var SHIPPING = 60;                 // 國內超商運費（NT$）
 var NOTIFY_OWNER = true;           // 新訂單 Email 通知店家（寄到部署者帳號）
-var NOTIFY_EMAIL = '';             // 留空 = 部署者本人；也可填其他 Email
+var NOTIFY_EMAIL = '';             // 留空 = 部署者本人；其他收件人請在網站「管理 → 通知信內容」設定
 var SEND_CUSTOMER_EMAIL = true;    // 寄訂單確認信給客人（網站「通知信內容」也可關閉）
 var TIMEZONE = 'Asia/Taipei';
 var MAX_LINES = 30, MAX_QTY = 10;
@@ -216,7 +216,14 @@ function notify_(r, c, payment, note) {
   };
   var fill = function (t) { return String(t || '').replace(/\{([^{}]+)\}/g, function (m, k) { return vars.hasOwnProperty(k) ? vars[k] : m; }); };
   try {
-    if (NOTIFY_OWNER) MailApp.sendEmail(NOTIFY_EMAIL || Session.getEffectiveUser().getEmail(), fill(get('emailOwnerSubject')), fill(get('emailOwnerBody')));
+    if (NOTIFY_OWNER) {
+      // 部署者（或 NOTIFY_EMAIL）＋ 網站「通知信內容 → 也寄給這些 Email」
+      var to = [NOTIFY_EMAIL || Session.getEffectiveUser().getEmail()]
+        .concat(String(s.notifyEmails || '').split(/[,，;；\s]+/))
+        .map(function (x) { return String(x).trim(); })
+        .filter(function (x, i, arr) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x) && arr.indexOf(x) === i; });
+      MailApp.sendEmail(to.join(','), fill(get('emailOwnerSubject')), fill(get('emailOwnerBody')));
+    }
   } catch (e) {}
   try {
     if (SEND_CUSTOMER_EMAIL && get('emailCustOn') !== false) MailApp.sendEmail(c.email, fill(get('emailCustSubject')), fill(get('emailCustBody')));

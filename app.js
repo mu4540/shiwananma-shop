@@ -486,6 +486,8 @@ function emailsHtml(){
     + '<label class="full">內容<textarea id="e-cust-body" maxlength="3000" style="min-height:160px">' + esc(emailSetting('emailCustBody')) + '</textarea></label>'
     + '<div class="full"><div class="flabel">客人收到的信（預覽，用範例資料）</div><div class="mailprev" id="e-prev">' + mailPreview() + '</div></div>'
     + '<h3 class="full" style="font-size:14px;margin-top:6px">寄給店家（新訂單通知）</h3>'
+    + '<label class="full">也寄給這些 Email（可填多個，用逗號分隔）<input id="e-notify" maxlength="300" value="' + esc(state.settings.notifyEmails || '') + '" placeholder="例：partner@gmail.com, shop@gmail.com"></label>'
+    + '<div class="hint full" style="margin-top:-6px">部署 Apps Script 的 Google 帳號一定會收到；這裡填的人也會收到同一封新訂單通知。</div>'
     + '<label class="full">主旨<input id="e-own-subj" maxlength="150" value="' + esc(emailSetting('emailOwnerSubject')) + '"></label>'
     + '<label class="full">內容<textarea id="e-own-body" maxlength="3000" style="min-height:90px">' + esc(emailSetting('emailOwnerBody')) + '</textarea></label>'
     + '<div class="acts"><button class="btn btn-ink" type="submit"' + (ui.busy?' disabled':'') + '>儲存通知信</button><button class="btn btn-ghost" type="button" data-act="e-reset">恢復預設文字</button><span class="status" id="e-msg">儲存後約 3 分鐘生效。</span></div>'
@@ -501,6 +503,10 @@ function saveEmails(){
   if (ui.busy) return;
   var g = function(id){ return document.getElementById(id).value; };
   var next = { emailCustOn: document.getElementById('e-cust-on').checked, emailCustSubject: g('e-cust-subj').trim(), emailCustBody: g('e-cust-body').replace(/\s+$/,''), emailOwnerSubject: g('e-own-subj').trim(), emailOwnerBody: g('e-own-body').replace(/\s+$/,'') };
+  var emails = g('e-notify').split(/[,，;；\s]+/).map(function(x){ return x.trim(); }).filter(Boolean);
+  var badMail = emails.filter(function(x){ return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x); });
+  if (badMail.length){ var mb = document.getElementById('e-msg'); mb.textContent = 'Email 格式不對：' + badMail.join('、'); mb.className = 'status err'; return; }
+  next.notifyEmails = emails.filter(function(x, i, a){ return a.indexOf(x) === i; }).join(', ');
   if (!next.emailCustSubject || !next.emailOwnerSubject){ var m0 = document.getElementById('e-msg'); m0.textContent = '主旨不能空白。'; m0.className = 'status err'; return; }
   var m = document.getElementById('e-msg'); m.textContent = '儲存中…'; m.className = 'status'; ui.busy = '儲存中…';
   commit({ message:'更新通知信內容', mutate:function(data){ Object.assign(data.settings, next); } })
