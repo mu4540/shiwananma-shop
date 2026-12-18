@@ -370,14 +370,16 @@ details.more summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(-
 .mp-body{white-space:pre-wrap;color:#4A3424}
 
 /* ---- Hao Xiang Tui Xiu 好想退休: 70s sunset theme ---- */
+@font-face{font-family:'Dela Gothic One';src:url(fonts/dela-gothic-hxtx.woff2) format('woff2');font-display:swap;unicode-range:U+597D,U+60F3,U+9000,U+4F11}
+
 .hero{background:linear-gradient(to bottom,var(--bg) 0 calc(100% - 64px),#E8A33D calc(100% - 64px) calc(100% - 52px),var(--bg) 0 calc(100% - 46px),#D9622B 0 calc(100% - 34px),var(--bg) 0 calc(100% - 28px),#B5432A 0 calc(100% - 17px),var(--bg) 0 calc(100% - 12px),#5A3A22 0 100%)}
 .hero .wrap{padding-block:40px 92px}
 .hero h1{letter-spacing:.5px;line-height:1.08}
-.hero h1 em{display:block;font-family:var(--body);font-weight:700;letter-spacing:.08em}
+.hero h1 em{display:block;font-family:'Dela Gothic One',var(--body);font-weight:400;letter-spacing:.04em}
 .sign{border-radius:50%;transform:none;box-shadow:0 14px 34px rgba(90,58,34,.25),0 0 0 6px #FFFDF8;width:min(100%,300px)}
 .brand img{width:44px;height:44px;border-radius:50%}
 .brand b{font-size:19px;color:var(--ink)}
-.brand b small{color:var(--pink);font-size:18px;margin-left:8px;font-family:var(--body);font-weight:700}
+.brand b small{color:var(--pink);font-size:18px;margin-left:8px;font-family:'Dela Gothic One',var(--body);font-weight:400}
 .ftr b{color:var(--ink)}
 .eyebrow{color:var(--pink)}
 .chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink)}
