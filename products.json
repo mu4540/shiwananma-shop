@@ -1508,6 +1508,7 @@
     "bankInfo": "臺灣企銀（050）新莊分行\n帳號 02662684662\n戶名 楊翔宇",
     "shipping": "7-11 店到店取貨，運費 NT$60",
     "currency": "NT$",
-    "notifyEmails": "as82836589@gmail.com"
+    "notifyEmails": "as82836589@gmail.com",
+    "emailCustSubject": "【ShiBa Hao Xiang Tui Xiu】已收到您的訂單 {訂單編號}"
   }
 }

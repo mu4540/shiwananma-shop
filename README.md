@@ -1,4 +1,4 @@
-# Shi Wa Nan Ma Shop
+# ShiBa Hao Xiang Tui Xiu
 
 越南代購服飾網站（GitHub Pages 靜態網站，免費）。
 
