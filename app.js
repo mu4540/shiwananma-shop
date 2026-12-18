@@ -18,7 +18,7 @@ var DEFAULTS = { tagline:'越南代購 · 精選服飾', intro:'從越南挑選�
 var EMAIL_DEFAULTS = {
   emailOwnerSubject: '【新訂單】{訂單編號}　NT${總額}',
   emailOwnerBody: '{訂單內容}',
-  emailCustSubject: '【ShiBa Hao Xiang Tui Xiu】已收到您的訂單 {訂單編號}',
+  emailCustSubject: '【好想退休 Hao Xiang Tui Xiu】已收到您的訂單 {訂單編號}',
   emailCustBody: '您好，已收到您的訂單，確認匯款後會盡快為您採購，謝謝！\n\n{訂單內容}\n\n如有問題請透過 Instagram 與我們聯繫。',
   emailCustOn: true
 };
@@ -187,7 +187,7 @@ function compress(file){
 function header(){
   var s = state.settings;
   return '<header class="hdr"><div class="wrap">'
-    + '<a class="brand" href="#"><img src="logo.png" alt="ShiBa Hao Xiang Tui Xiu logo"><b>ShiBa Hao Xiang<small>Tui Xiu</small></b></a>'
+    + '<a class="brand" href="#"><img src="logo.png" alt="Hao Xiang Tui Xiu 好想退休 logo"><b>Hao Xiang Tui Xiu<small>好想退休</small></b></a>'
     + '<nav>'
     + (s.ig ? '<a class="btn btn-ghost btn-sm" href="https://www.instagram.com/' + esc(s.ig.replace(/^@/,'')) + '" target="_blank" rel="noopener">IG @' + esc(s.ig.replace(/^@/,'')) + '</a>' : '')
     + '<a class="btn btn-pink btn-sm cart-btn" href="#cart" aria-label="購物車，' + cartCount() + ' 件"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.6 3H21l-2 8H7.3L4.4 2H1v2h2.6l2.9 13H19v-2H8.2l-.4-2H20.6L23 5H6.2l-.2-1Z"/></svg>購物車' + (cartCount() ? '<span class="badge">' + cartCount() + '</span>' : '') + '</a>'
@@ -196,7 +196,7 @@ function header(){
 }
 function footer(){
   var s = state.settings;
-  return '<footer class="ftr"><div class="wrap"><div><b>ShiBa Hao Xiang Tui Xiu</b> · ' + esc(s.tagline) + '</div><div>' + esc(s.shipping) + (s.ig ? ' · IG @' + esc(s.ig.replace(/^@/,'')) : '') + ' · <a href="#cart">購物車</a> · <a href="#manage">管理</a></div></div></footer>';
+  return '<footer class="ftr"><div class="wrap"><div><b>Hao Xiang Tui Xiu 好想退休</b> · ' + esc(s.tagline) + '</div><div>' + esc(s.shipping) + (s.ig ? ' · IG @' + esc(s.ig.replace(/^@/,'')) : '') + ' · <a href="#cart">購物車</a> · <a href="#manage">管理</a></div></div></footer>';
 }
 
 /* ---------- storefront ---------- */
@@ -223,11 +223,11 @@ function home(){
   return header()
     + '<section class="hero"><div class="wrap"><div>'
     + '<div class="eyebrow">Vietnam → Taiwan · 代購</div>'
-    + '<h1>ShiBa Hao Xiang <em>Tui Xiu</em></h1>'
+    + '<h1>Hao Xiang Tui Xiu <em>好想退休</em></h1>'
     + '<p>' + esc(s.intro) + '</p>'
     + '<div class="cta"><a class="btn btn-pink" href="#list" data-scroll="list">瀏覽商品</a><a class="btn btn-ghost" href="#cart">查看購物車' + (cartCount() ? '（' + cartCount() + '）' : '') + '</a></div>'
     + (s.notice ? '<div class="notice"><b>公告</b><span>' + esc(s.notice) + '</span></div>' : '')
-    + '</div><img class="sign" src="logo.png" alt="ShiBa Hao Xiang Tui Xiu Vietnam Shop logo"></div></section>'
+    + '</div><img class="sign" src="logo.png" alt="Hao Xiang Tui Xiu 好想退休 Vietnam Shop logo"></div></section>'
     + '<main class="wrap" id="list">'
     + '<div class="chips">' + cats.map(function(c){ return '<button class="chip" data-filter="' + esc(c) + '" aria-pressed="' + (ui.filter===c) + '">' + esc(c) + '</button>'; }).join('') + '</div>'
     + (brands.length > 1 ? '<div class="chips brands"><span class="chips-label">品牌</span>' + ['全部'].concat(brands).map(function(b){ return '<button class="chip" data-brand="' + esc(b) + '" aria-pressed="' + (ui.brand===b) + '">' + esc(b) + '</button>'; }).join('') + '</div>' : '')

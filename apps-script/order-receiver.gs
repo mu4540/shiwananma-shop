@@ -1,5 +1,5 @@
 /**
- * ShiBa Hao Xiang Tui Xiu — 網站訂單接收器（Google Apps Script Web App）
+ * Hao Xiang Tui Xiu 好想退休 — 網站訂單接收器（Google Apps Script Web App）
  *
  * 功能：接收網站購物車送出的訂單 → 用網站最新的 products.json 重新核對品項與價格
  *      → 寫入試算表「訂單管理」工作表（每個商品規格一列，同一訂單共用訂單編號；依標題名稱對欄位）
@@ -33,7 +33,7 @@ var MAX_LINES = 30, MAX_QTY = 10;
 var EMAIL_DEFAULTS = {
   emailOwnerSubject: '【新訂單】{訂單編號}　NT${總額}',
   emailOwnerBody: '{訂單內容}',
-  emailCustSubject: '【ShiBa Hao Xiang Tui Xiu】已收到您的訂單 {訂單編號}',
+  emailCustSubject: '【好想退休 Hao Xiang Tui Xiu】已收到您的訂單 {訂單編號}',
   emailCustBody: '您好，已收到您的訂單，確認匯款後會盡快為您採購，謝謝！\n\n{訂單內容}\n\n如有問題請透過 Instagram 與我們聯繫。',
   emailCustOn: true
 };
