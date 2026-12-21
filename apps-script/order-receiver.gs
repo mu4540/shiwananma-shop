@@ -23,7 +23,9 @@
 // ===== 設定 =====
 var SPREADSHEET_ID = '1LIOIyqbMHut99hOM5ebt_HApdO_YhuJS1BMBT1SeC7E';
 var SHEET_NAME = '訂單管理';
-var PRODUCTS_URL = 'https://mu4540.github.io/shiwananma-shop/products.json';
+// 商品資料網址：先讀新網址，讀不到再讀舊網址（改網址期間不中斷下單）
+var PRODUCTS_URLS = ['https://mu4540.github.io/hxtx/products.json',
+                     'https://mu4540.github.io/shiwananma-shop/products.json'];
 var SHIPPING = 60;                 // 國內超商運費（NT$）
 var NOTIFY_OWNER = true;           // 新訂單 Email 通知店家（寄到部署者帳號）
 var NOTIFY_EMAIL = '';             // 留空 = 部署者本人；其他收件人請在網站「管理 → 通知信內容」設定
@@ -40,7 +42,7 @@ var EMAIL_DEFAULTS = {
 // ================
 
 function doGet() {
-  return json_({ ok: true, service: 'shiwananma-order', time: new Date().toISOString() });
+  return json_({ ok: true, service: 'hxtx-order', time: new Date().toISOString() });
 }
 
 function doPost(e) {
@@ -136,9 +138,16 @@ function loadData_() {
   var cache = CacheService.getScriptCache();
   var hit = cache.get('data');
   if (hit) return JSON.parse(hit);
-  var res = UrlFetchApp.fetch(PRODUCTS_URL + '?t=' + Date.now(), { muteHttpExceptions: true });
-  if (res.getResponseCode() !== 200) throw new Error('無法讀取商品資料');
-  var data = JSON.parse(res.getContentText());
+  var data = null;
+  for (var i = 0; i < PRODUCTS_URLS.length && !data; i++) {
+    try {
+      var res = UrlFetchApp.fetch(PRODUCTS_URLS[i] + '?t=' + Date.now(), { muteHttpExceptions: true });
+      if (res.getResponseCode() !== 200) continue;
+      var parsed = JSON.parse(res.getContentText());
+      if (parsed && Array.isArray(parsed.products)) data = parsed;
+    } catch (e) {}
+  }
+  if (!data) throw new Error('無法讀取商品資料');
   var slim = (data.products || []).map(function (p) {
     return { id: p.id, brand: p.brand || '', name: p.name, price: Number(p.price), status: p.status,
       colors: (p.colors || []).map(function (c) { return c.name; }), sizes: p.sizes || [], soldOut: p.soldOut || [] };
